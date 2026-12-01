@@ -74,10 +74,14 @@
         <ul class="flex items-center justify-around gap-2 border-t border-white/10 bg-black/15 px-4 py-2 text-xs">
             
             
-                <li class="flex items-center gap-1.5 font-semibold text-surface">
-                    <span class="material-symbols-outlined text-[16px] text-tertiary-fixed" aria-hidden="true">sunny</span>
-                    <span class="sr-only">Sunny &amp; Mild,</span>
-                    74°F
+                <!-- Live weather (LocalGuide #223): weather.js fills this from the National Weather Service and shows it -->
+                <li data-weather data-lat="31.5493" data-lon="-97.1467" data-tz="America/Chicago" hidden>
+                    <button type="button" aria-haspopup="dialog" aria-controls="weather-dialog"
+                            class="-my-1 flex min-h-[32px] items-center gap-1.5 rounded-full px-2 font-semibold text-surface transition-colors hover:bg-white/10">
+                        <span data-weather-icon class="material-symbols-outlined text-[16px] text-tertiary-fixed" aria-hidden="true"></span>
+                        <span data-weather-temp></span>
+                        <span class="material-symbols-outlined text-[14px] text-surface-container-high/80" aria-hidden="true">chevron_right</span>
+                    </button>
                 </li>
             
             
@@ -89,6 +93,34 @@
         </ul>
         
     </section>
+
+    <!-- Weather details as a bottom sheet, filled by weather.js. Closes with ✕, Esc, a tap outside or the back gesture. -->
+    <dialog id="weather-dialog" aria-labelledby="weather-dialog-title"
+            class="mx-auto mt-auto mb-0 max-h-[85dvh] w-full max-w-lg overflow-x-hidden overflow-y-auto overscroll-contain rounded-t-3xl bg-surface p-0 text-on-surface shadow-xl backdrop:bg-black/60">
+        <div class="space-y-3 px-4 pt-3 pb-[calc(1.25rem+env(safe-area-inset-bottom))]">
+            <div class="mx-auto h-1 w-10 rounded-full bg-outline-variant" aria-hidden="true"></div>
+            <div class="flex items-center justify-between gap-2">
+                <h2 id="weather-dialog-title" class="min-w-0 truncate font-headline text-lg font-semibold">Weather at Magnolia RV Resort</h2>
+                <button type="button" data-dialog-close aria-label="Close the weather"
+                        class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-on-surface-variant transition-colors hover:bg-surface-container">
+                    <span class="material-symbols-outlined text-[22px]" aria-hidden="true">close</span>
+                </button>
+            </div>
+            <div class="space-y-5">
+                <section data-weather-now class="flex items-center gap-4 rounded-3xl bg-[#2e4c36] p-4 text-surface" aria-label="Now"></section>
+                <section class="space-y-2" aria-labelledby="weather-hourly-title">
+                    <h3 id="weather-hourly-title" class="px-1 font-headline text-base font-semibold">Next 12 hours</h3>
+                    <ol data-weather-hourly tabindex="0" aria-labelledby="weather-hourly-title"
+                        class="relative flex snap-x gap-2 overflow-x-auto overscroll-x-contain rounded-2xl pb-1 focus-visible:outline-2 focus-visible:outline-primary"></ol>
+                </section>
+                <section class="space-y-2" aria-labelledby="weather-daily-title">
+                    <h3 id="weather-daily-title" class="px-1 font-headline text-base font-semibold">Next 7 days</h3>
+                    <ul data-weather-daily class="divide-y divide-outline-variant/30 rounded-2xl border border-outline-variant/30 bg-surface-container"></ul>
+                </section>
+                <p data-weather-updated class="px-1 text-[11px] text-on-surface-variant"></p>
+            </div>
+        </div>
+    </dialog>
 
     
     <section data-install="magnolia-rv-resort" hidden aria-labelledby="install-title"
@@ -420,5 +452,6 @@
     </div>
 
     <script src="assets/pages/js/guide.js?v=2" defer></script>
+    <script src="assets/pages/js/weather.js?v=1" defer></script>
 </body>
 </html>
